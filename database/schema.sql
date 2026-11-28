@@ -65,3 +65,15 @@ WHERE c.parent_id IS NULL;
 -- price DECIMAL(10,2) NOT NULL CHECK (price >= 0),
 -- sale_price DECIMAL(10,2) DEFAULT NULL CHECK (sale_price >= 0),
 -- stock INT NOT NULL DEFAULT 0 CHECK (stock >= 0),
+
+CREATE TABLE addresses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL UNIQUE,
+    region VARCHAR(100) NOT NULL,
+    city VARCHAR(100) NOT NULL,
+    street VARCHAR(255) NOT NULL,
+    postal_code VARCHAR(20) NOT NULL,
+
+    FOREIGN KEY (user_id) REFERENCES users(id)
+        ON DELETE CASCADE
+);

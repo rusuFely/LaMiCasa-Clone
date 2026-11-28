@@ -7,6 +7,7 @@ require_once __DIR__ . '/../app/Controllers/UserController.php';
 require_once __DIR__ . '/../app/Controllers/ProductController.php';
 require_once __DIR__ . '/../app/Controllers/CategoryController.php';
 require_once __DIR__ . '/../app/Controllers/AddressController.php';
+require_once __DIR__ . '/../app/Controllers/BrandController.php';
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = preg_replace('#^/index\.php#', '', $uri);
@@ -129,6 +130,23 @@ if ($uri === '/addresses/me' && $method === 'GET') {
 
 if ($uri === '/addresses/me' && $method === 'POST') {
     AddressController::save($pdo);
+}
+
+// Brands
+if ($uri === '/brands' && $method === 'GET') { // acces public
+    BrandController::index($pdo);
+}
+
+if ($uri === '/brands' && $method === 'POST') {
+    BrandController::store($pdo); // acces admin
+}
+
+if (
+    preg_match('#^/brands/(\d+)$#', $uri, $matches)
+    && $method === 'POST'
+) {
+
+    BrandController::store($pdo, (int) $matches[1]);
 }
 
 http_response_code(404);

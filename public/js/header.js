@@ -81,16 +81,6 @@ document.addEventListener("DOMContentLoaded", () => {
         { name: "Transport pentru copii" }
     ];
 
-    const extraLinks = [
-        { name: "TOP VÂNZĂRI", badge: "PRODUSE POPULARE", badgeClass: "bg-cyan-500" },
-        { name: "REDUCERI", badge: "CEL MAI BUN PREȚ", badgeClass: "bg-green-500" },
-        { name: "RECOMANDATE", badge: "ÎȚI VA PLĂCEA ASTA", badgeClass: "bg-red-600" },
-        { name: "PRODUSE ALIMENTARE" },
-        { name: "LISTA DE DORINȚE", icon: "fa-regular fa-heart" },
-        { name: "COMPARĂ", icon: "fa-solid fa-arrow-right-arrow-left" },
-        { name: "AUTENTIFICARE / ÎNREGISTRARE", icon: "fa-regular fa-user" }
-    ];
-
     // ==========================================
     // 2. ELEMENTE HTML
     // ==========================================
@@ -113,11 +103,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const catalogContent = document.querySelector("#catalog-content");
     const brandsContent = document.querySelector("#brands-content");
 
+    const mobileCategories = document.querySelector("#mobile-categories");
+    const mobileExtraLinks = document.querySelector("#mobile-extra-links");
+
     if (
         !header || !overlay || !desktopWrap || !desktopBtn ||
         !desktopMenu || !desktopCategories || !desktopSub ||
         !desktopThird || !mobileBtn || !mobileMenu ||
-        !catalogTab || !brandsTab || !catalogContent || !brandsContent
+        !catalogTab || !brandsTab || !catalogContent ||
+        !brandsContent || !mobileCategories || !mobileExtraLinks
     ) {
         return;
     }
@@ -351,19 +345,30 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================
 
     function renderMobile() {
-        catalogContent.replaceChildren();
+
+        // Ștergem doar categoriile afișate anterior
+        mobileCategories.replaceChildren();
 
         let items = categories;
 
+        // Identificăm nivelul curent de categorii
         for (const index of mobilePath) {
             items = items[index].children || [];
         }
 
+        // Afișăm linkurile suplimentare doar în meniul principal
+        mobileExtraLinks.classList.toggle(
+            "hidden",
+            mobilePath.length > 0
+        );
+
         // Buton Înapoi
         if (mobilePath.length > 0) {
+
             const back = document.createElement("button");
 
             back.type = "button";
+
             back.className =
                 "w-full border-b border-gray-200 bg-gray-100 px-5 py-4 text-left font-semibold hover:text-orange-500 focus-visible:text-orange-500";
 
@@ -374,11 +379,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 renderMobile();
             });
 
-            catalogContent.append(back);
+            mobileCategories.append(back);
         }
 
         // Categorii și subcategorii
         items.forEach((item, index) => {
+
             const row = document.createElement("div");
 
             row.className =
@@ -391,10 +397,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
             row.append(link);
 
+            // Dacă există subcategorii
             if (item.children?.length) {
+
                 const next = document.createElement("button");
 
                 next.type = "button";
+
                 next.className =
                     "w-12 shrink-0 border-l border-gray-200 hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500";
 
@@ -419,36 +428,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 row.append(next);
             }
 
-            catalogContent.append(row);
+            mobileCategories.append(row);
         });
-
-        // Linkuri suplimentare doar la nivelul principal
-        if (mobilePath.length === 0) {
-            extraLinks.forEach((item, index) => {
-                const link = itemLink(
-                    item.name,
-                    `flex min-h-12 items-center gap-2 border-b border-gray-200 px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500 active:text-orange-600 ${index === 4 ? "border-t" : ""}`
-                );
-
-                if (item.icon) {
-                    const icon = document.createElement("i");
-                    icon.className = `${item.icon} text-sm`;
-                    link.prepend(icon);
-                }
-
-                if (item.badge) {
-                    const badge = document.createElement("span");
-
-                    badge.className =
-                        `${item.badgeClass} rounded-full px-2 py-0.5 text-[9px] font-bold text-white`;
-
-                    badge.textContent = item.badge;
-                    link.append(badge);
-                }
-
-                catalogContent.append(link);
-            });
-        }
     }
 
     // ==========================================

@@ -1,4 +1,3 @@
-
 <header id="site-header" class="sticky top-0 z-40 w-full bg-white">
 
     <!-- ===================================== -->
@@ -36,47 +35,47 @@
             <!-- Rețele sociale -->
             <div class="flex items-center gap-3 text-sm text-[#666]">
 
-                    <a href="#" aria-label="Facebook"
-                        class="transition-colors hover:text-orange-500">
-                        <i class="fa-brands fa-facebook-f"></i>
-                    </a>
+                <a href="#" aria-label="Facebook"
+                    class="transition-colors hover:text-orange-500">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
 
-                    <a href="#" aria-label="Instagram"
-                        class="transition-colors hover:text-orange-500">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
+                <a href="#" aria-label="Instagram"
+                    class="transition-colors hover:text-orange-500">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
 
-                    <a href="#" aria-label="WhatsApp"
-                        class="transition-colors hover:text-orange-500">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
+                <a href="#" aria-label="WhatsApp"
+                    class="transition-colors hover:text-orange-500">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
 
-                    <a href="#" aria-label="TikTok"
-                        class="transition-colors hover:text-orange-500">
-                        <i class="fa-brands fa-tiktok"></i>
-                    </a>
+                <a href="#" aria-label="TikTok"
+                    class="transition-colors hover:text-orange-500">
+                    <i class="fa-brands fa-tiktok"></i>
+                </a>
 
-                    <a href="#" aria-label="Telegram"
-                        class="transition-colors hover:text-orange-500">
-                        <i class="fa-brands fa-telegram"></i>
-                    </a>
+                <a href="#" aria-label="Telegram"
+                    class="transition-colors hover:text-orange-500">
+                    <i class="fa-brands fa-telegram"></i>
+                </a>
 
-                    <a href="#" aria-label="Viber"
-                        class="transition-colors hover:text-orange-500">
-                        <i class="fa-brands fa-viber"></i>
-                    </a>
-                </div>
+                <a href="#" aria-label="Viber"
+                    class="transition-colors hover:text-orange-500">
+                    <i class="fa-brands fa-viber"></i>
+                </a>
+            </div>
 
             <!-- Limbi -->
             <div class="flex items-center gap-3 text-xs">
-    <a href="#" class="font-bold text-black hover:text-orange-500">
-        RO
-    </a>
+                <a href="#" class="font-bold text-black hover:text-orange-500">
+                    RO
+                </a>
 
-    <a href="#" class="font-normal text-gray-600 hover:text-orange-500">
-        RU
-    </a>
-</div>
+                <a href="#" class="font-normal text-gray-600 hover:text-orange-500">
+                    RU
+                </a>
+            </div>
         </div>
     </div>
 
@@ -195,62 +194,62 @@
             </button>
         </form>
 
-      <!-- Acțiuni desktop -->
-<div class="flex shrink-0 items-center gap-5 text-gray-700">
+        <!-- Acțiuni desktop -->
+        <div class="flex shrink-0 items-center gap-5 text-gray-700">
 
-    <!-- Cont utilizator -->
-    <a href="#"
-        aria-label="Contul meu"
-        class="text-lg transition-colors hover:text-orange-500 focus-visible:text-orange-500">
-        <i class="fa-regular fa-user"></i>
-    </a>
+            <!-- Cont utilizator -->
+            <a href="/pages/login.php"
+                aria-label="Contul meu"
+                class="text-lg transition-colors hover:text-orange-500 focus-visible:text-orange-500">
+                <i class="fa-regular fa-user"></i>
+            </a>
 
-    <!-- Compară -->
-    <a href="#"
-        aria-label="Compară"
-        class="relative text-lg transition-colors hover:text-orange-500 focus-visible:text-orange-500">
+            <!-- Compară -->
+            <a href="#"
+                aria-label="Compară"
+                class="relative text-lg transition-colors hover:text-orange-500 focus-visible:text-orange-500">
 
-        <i class="fa-solid fa-shuffle"></i>
+                <i class="fa-solid fa-shuffle"></i>
 
-        <span id="compare-count"
-            class="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#80b82a] px-1 text-[10px] font-bold text-white">
-            0
-        </span>
-    </a>
+                <span id="compare-count"
+                    class="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#80b82a] px-1 text-[10px] font-bold text-white">
+                    0
+                </span>
+            </a>
 
-    <!-- Favorite -->
-    <a href="#"
-        aria-label="Favorite"
-        class="relative text-lg transition-colors hover:text-orange-500 focus-visible:text-orange-500">
+            <!-- Favorite -->
+            <a href="#"
+                aria-label="Favorite"
+                class="relative text-lg transition-colors hover:text-orange-500 focus-visible:text-orange-500">
 
-        <i class="fa-regular fa-heart"></i>
+                <i class="fa-regular fa-heart"></i>
 
-        <span id="favorites-count"
-            class="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#80b82a] px-1 text-[10px] font-bold text-white">
-            0
-        </span>
-    </a>
+                <span id="favorites-count"
+                    class="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#80b82a] px-1 text-[10px] font-bold text-white">
+                    0
+                </span>
+            </a>
 
-    <!-- Coș -->
-    <a href="#"
-        aria-label="Coșul meu"
-        class="flex items-center gap-2 transition-colors hover:text-orange-500 focus-visible:text-orange-500">
+            <!-- Coș -->
+            <a href="#"
+                aria-label="Coșul meu"
+                class="flex items-center gap-2 transition-colors hover:text-orange-500 focus-visible:text-orange-500">
 
-        <span class="relative text-lg">
-            <i class="fa-solid fa-bag-shopping"></i>
+                <span class="relative text-lg">
+                    <i class="fa-solid fa-bag-shopping"></i>
 
-            <span id="cart-count"
-                class="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#80b82a] px-1 text-[10px] font-bold text-white">
-                0
-            </span>
-        </span>
+                    <span id="cart-count"
+                        class="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#80b82a] px-1 text-[10px] font-bold text-white">
+                        0
+                    </span>
+                </span>
 
-        <span id="cart-total" class="whitespace-nowrap text-sm text-gray-700">
-            0.00 MDL
-        </span>
-    </a>
+                <span id="cart-total" class="whitespace-nowrap text-sm text-gray-700">
+                    0.00 MDL
+                </span>
+            </a>
 
-</div>
+        </div>
     </div>
 
     <!-- ===================================== -->
@@ -399,7 +398,89 @@
         </div>
 
         <!-- Catalog mobil: generat prin JavaScript -->
-        <div id="catalog-content" class="font-condensed text-sm"></div>
+        <!-- Catalog mobil -->
+        <div id="catalog-content" class="font-condensed text-sm">
+
+            <!-- Categorii generate dinamic -->
+            <div id="mobile-categories"></div>
+
+            <!-- Linkuri suplimentare -->
+            <nav id="mobile-extra-links">
+
+                <!-- Top vânzări -->
+                <a href="/pages/catalog.php?filter=bestsellers"
+                    class="flex min-h-12 items-center gap-2 border-b border-gray-200 px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500">
+
+                    TOP VÂNZĂRI
+
+                    <span class="rounded-full bg-cyan-500 px-2 py-0.5 text-[9px] font-bold text-white">
+                        PRODUSE POPULARE
+                    </span>
+
+                </a>
+
+                <!-- Reduceri -->
+                <a href="/pages/catalog.php?filter=discounts"
+                    class="flex min-h-12 items-center gap-2 border-b border-gray-200 px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500">
+
+                    REDUCERI
+
+                    <span class="rounded-full bg-green-500 px-2 py-0.5 text-[9px] font-bold text-white">
+                        CEL MAI BUN PREȚ
+                    </span>
+
+                </a>
+
+                <!-- Recomandate -->
+                <a href="/pages/catalog.php?filter=recommended"
+                    class="flex min-h-12 items-center gap-2 border-b border-gray-200 px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500">
+
+                    RECOMANDATE
+
+                    <span class="rounded-full bg-red-600 px-2 py-0.5 text-[9px] font-bold text-white">
+                        ÎȚI VA PLĂCEA ASTA
+                    </span>
+
+                </a>
+
+                <!-- Produse alimentare -->
+                <a href="/pages/catalog.php?category=produse-alimentare"
+                    class="flex min-h-12 items-center border-b border-gray-200 px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500">
+
+                    PRODUSE ALIMENTARE
+
+                </a>
+
+                <!-- Lista de dorințe -->
+                <a href="/pages/favorites.php"
+                    class="flex min-h-12 items-center gap-2 border-b border-t border-gray-200 px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500">
+
+                    <i class="fa-regular fa-heart"></i>
+                    LISTA DE DORINȚE
+
+                </a>
+
+                <!-- Compară -->
+                <a href="/pages/compare.php"
+                    class="flex min-h-12 items-center gap-2 border-b border-gray-200 px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500">
+
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    COMPARĂ
+
+                </a>
+
+                <!-- Autentificare / Înregistrare -->
+                <a href="/pages/login.php"
+                    class="flex min-h-12 items-center gap-2 border-b border-gray-200 px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500">
+
+                    <i class="fa-regular fa-user"></i>
+                    AUTENTIFICARE / ÎNREGISTRARE
+
+                </a>
+
+            </nav>
+
+        </div>
 
         <!-- Branduri -->
         <nav id="brands-content"

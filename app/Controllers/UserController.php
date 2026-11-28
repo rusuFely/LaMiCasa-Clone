@@ -5,8 +5,10 @@ require_once __DIR__ . '/../Services/UserService.php';
 
 // Controller - Controleaza cererile primite, le proceseaza apeland alte motode (din servicii, etc.) si returneaza un ranspuns.
 
-class UserController {
-    public static function register(PDO $pdo): void {
+class UserController
+{
+    public static function register(PDO $pdo): void
+    {
         $data = self::getRequestData();
 
         $name = trim($data['name'] ?? '');
@@ -21,18 +23,28 @@ class UserController {
 
             self::jsonResponse([
                 'success' => true,
-                'message' => 'User registered successfully.',
+                'message' => 'Contul a fost creat cu succes.',
                 'user_id' => $userId
             ], 201);
-        } catch (Exception $e) {
+        } catch (PDOException $e) {
+            // Eroare la nivelul bazei de date
+            error_log($e->getMessage());
+
             self::jsonResponse([
                 'success' => false,
-                'message' => $e->getMessage(),
+                'message' => 'Contul nu a putut fi creat. Încercați din nou.'
+            ], 500);
+        } catch (Exception $e) {
+            // Eroare de validare
+            self::jsonResponse([
+                'success' => false,
+                'message' => $e->getMessage()
             ], 400);
         }
     }
 
-    public static function login(PDO $pdo): void {
+    public static function login(PDO $pdo): void
+    {
         $data = self::getRequestData();
 
         $email = trim($data['email'] ?? '');
@@ -42,24 +54,29 @@ class UserController {
             $userModel = new User($pdo);
             $userService = new UserService($userModel);
 
-            // $user = $userService->login($email, $password);
-
-            // $_SESSION["user_id"] = $user["id"];
-
             $user = $userService->login($email, $password);
 
-            // Generam un ID nou pentru sesiune dupa autentificare.
+            // Generăm un ID nou pentru sesiune după autentificare.
             session_regenerate_id(true);
 
-            // Salvam ID-ul utilizatorului autentificat in sesiune.
+            // Salvăm ID-ul utilizatorului autentificat în sesiune.
             $_SESSION["user_id"] = $user["id"];
 
             self::jsonResponse([
                 "success" => true,
-                "message" => "Logged in successfully.",
+                "message" => "Autentificare reușită.",
                 "user" => $user
             ]);
+        } catch (PDOException $e) {
+            // Eroare la nivelul bazei de date
+            error_log($e->getMessage());
+
+            self::jsonResponse([
+                'success' => false,
+                'message' => 'Autentificarea nu a putut fi realizată. Încercați din nou.'
+            ], 500);
         } catch (Exception $e) {
+            // Date de autentificare incorecte
             self::jsonResponse([
                 'success' => false,
                 'message' => $e->getMessage()
@@ -67,7 +84,8 @@ class UserController {
         }
     }
 
-    public static function me(PDO $pdo): void {
+    public static function me(PDO $pdo): void
+    {
         if (!isset($_SESSION["user_id"])) {
             self::jsonResponse([
                 'success' => false,
@@ -95,7 +113,8 @@ class UserController {
         }
     }
 
-        public static function logout(): void {
+    public static function logout(): void
+    {
         $_SESSION = [];
 
         if (ini_get("session.use_cookies")) {
@@ -119,14 +138,17 @@ class UserController {
         ]);
     }
 
-     private static function getRequestData(): array {
-        
-    $input = file_get_contents('php://input');
-        if (!$input) { return []; }
+    private static function getRequestData(): array
+    {
+
+        $input = file_get_contents('php://input');
+        if (!$input) {
+            return [];
+        }
         $data = json_decode($input, true);
         return is_array($data) ? $data : [];
     }
-    
+
     private static function jsonResponse(
         array $data,
         int $statusCode = 200

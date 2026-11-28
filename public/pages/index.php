@@ -1,3 +1,35 @@
+<?php
+
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../app/Services/ProductService.php';
+
+// Inițializăm Modelul și Service-ul
+$productModel = new Product($pdo);
+$productService = new ProductService($productModel);
+
+// Preluăm produsele din baza de date
+$products = $productService->getAllProducts();
+
+// Produse noi - ultimele 5 produse adăugate
+$newProducts = array_slice($products, 0, 5);
+
+// Produse recomandate
+$recommendedProducts = array_filter($products, function ($product) {
+    return $product['is_recommended'] == 1;
+});
+
+$recommendedProducts = array_slice($recommendedProducts, 0, 5);
+
+// Produse cu reduceri
+$discountProducts = array_filter($products, function ($product) {
+    return $product['sale_price'] !== null
+        && $product['sale_price'] < $product['price'];
+});
+
+$discountProducts = array_slice($discountProducts, 0, 5);
+
+?>
+
 <!DOCTYPE html>
 <html lang="ro">
 
@@ -29,14 +61,35 @@
         <?php require __DIR__ . '/../components/banner-slider.php'; ?>
 
         <!-- Produse noi -->
+        <?php
+        $sectionTitle = 'Produse noi';
+        $sectionLink = '/pages/catalog.php?sort=new';
+        $sectionProducts = $newProducts;
+
+        require __DIR__ . '/../components/product-section.php';
+        ?>
 
         <!-- Top categorii -->
 
         <!-- Banner promoțional -->
 
         <!-- Produse recomandate -->
+        <?php
+        $sectionTitle = 'Produse recomandate';
+        $sectionLink = '/pages/catalog.php?recommended=1';
+        $sectionProducts = $recommendedProducts;
+
+        require __DIR__ . '/../components/product-section.php';
+        ?>
 
         <!-- Reduceri -->
+        <?php
+        $sectionTitle = 'Reduceri';
+        $sectionLink = '/pages/catalog.php?discount=1';
+        $sectionProducts = $discountProducts;
+
+        require __DIR__ . '/../components/product-section.php';
+        ?>
     </main>
 
     <!-- Newsletter și informații -->

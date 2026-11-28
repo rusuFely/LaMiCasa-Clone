@@ -1,37 +1,72 @@
 <?php
 
-// Service - Documentul in care salvam logica aplicatiei. Validari/apelarea metodelor din model.
+// Service - Logica aplicației și validarea datelor.
 
-class UserService {
+class UserService
+{
     private User $userModel;
 
-    public function __construct(User $userModel) {
+    public function __construct(User $userModel)
+    {
         $this->userModel = $userModel;
     }
 
-    public function register(string $name, string $email, string $password): int {
-        if (empty(trim($name)) || empty(trim($email)) || empty($password)) throw new Exception("Name, email and password are required.");
+    // Înregistrare
+    public function register(string $name, string $email, string $password): int
+    {
+        $name = trim($name);
+        $email = trim($email);
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) throw new Exception("Invalid email.");
+        if (empty($name)) {
+            throw new Exception("Introduceți numele.");
+        }
 
-        if (strlen($password) < 8) throw new Exception("Password must be at least 8 characters.");
+        if (!preg_match('/^\p{Lu}/u', $name)) {
+            throw new Exception("Numele trebuie să înceapă cu o literă mare.");
+        }
+
+        if (empty($email)) {
+            throw new Exception("Introduceți adresa de email.");
+        }
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            throw new Exception("Introduceți o adresă de email validă.");
+        }
+
+        if (strlen($email) > 255) {
+            throw new Exception("Adresa de email este prea lungă.");
+        }
+
+        if ($password === "") {
+            throw new Exception("Introduceți parola.");
+        }
+
+        if (strlen($password) < 8) {
+            throw new Exception("Parola trebuie să conțină minimum 8 caractere.");
+        }
+
+        if (preg_match('/^.{1,100}$/us', $name) !== 1) {
+            throw new Exception("Numele poate conține maximum 100 de caractere.");
+        }
 
         if ($this->userModel->findByEmail($email)) {
-            throw new Exception("Email already exists.");
+            throw new Exception("Există deja un cont cu această adresă de email.");
         }
-//Trimitem parola originală către Model, unde password_hash() o transformă înainte de salvare. Nu folosim $hashedPassword în Service, deoarece acea variabilă nu există aici.
-        return $this->userModel->create(trim($name), trim($email), $password);
+
+        return $this->userModel->create($name, $email, $password);
     }
 
-    public function login(string $email, string $password): array {
-        if (empty($email) || empty($password)) {
-            throw new Exception("Email and password are required.");
+    // Autentificare
+    public function login(string $email, string $password): array
+    {
+        if (empty($email) || $password === "") {
+            throw new Exception("Introduceți adresa de email și parola.");
         }
 
         $user = $this->userModel->findByEmail($email);
 
         if (!$user || !password_verify($password, $user['user_password'])) {
-            throw new Exception("Invalid email or password.");
+            throw new Exception("Adresa de email sau parola este incorectă.");
         }
 
         return [
@@ -42,11 +77,13 @@ class UserService {
         ];
     }
 
-    public function getById(int $id): array {
+    // Obținerea utilizatorului după ID
+    public function getById(int $id): array
+    {
         $user = $this->userModel->findById($id);
 
         if (!$user) {
-            throw new Exception("User not found.");
+            throw new Exception("Utilizatorul nu a fost găsit.");
         }
 
         return $user;

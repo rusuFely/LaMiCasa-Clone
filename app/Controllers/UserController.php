@@ -113,6 +113,56 @@ class UserController
         }
     }
 
+    // Actualizarea profilului
+    public static function update(PDO $pdo): void
+    {
+        // Verificăm autentificarea
+        if (!isset($_SESSION['user_id'])) {
+            self::jsonResponse([
+                'success' => false,
+                'message' => 'Trebuie să vă autentificați.'
+            ], 401);
+        }
+
+        $data = self::getRequestData();
+
+        $userId = (int) $_SESSION['user_id'];
+
+        try {
+            $userModel = new User($pdo);
+            $userService = new UserService($userModel);
+
+            $userService->update(
+                $userId,
+                $data['name'] ?? '',
+                $data['email'] ?? '',
+                $data['phone'] ?? '',
+                $data['current_password'] ?? '',
+                $data['new_password'] ?? '',
+                $data['confirm_password'] ?? ''
+            );
+
+            self::jsonResponse([
+                'success' => true,
+                'message' => 'Modificările au fost salvate cu succes.'
+            ]);
+        } catch (PDOException $e) {
+
+            error_log($e->getMessage());
+
+            self::jsonResponse([
+                'success' => false,
+                'message' => 'Modificările nu au putut fi salvate.'
+            ], 500);
+        } catch (Exception $e) {
+
+            self::jsonResponse([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 400);
+        }
+    }
+
     public static function logout(): void
     {
         $_SESSION = [];

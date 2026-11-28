@@ -28,6 +28,10 @@ if ($uri === '/users/me' && $method === 'GET') {
     exit;
 }
 
+if ($uri === '/users/me' && $method === 'PUT') {
+    UserController::update($pdo);
+}
+
 if ($uri === '/users/logout' && $method === 'POST') {
     UserController::logout();
     exit;
@@ -86,8 +90,10 @@ if (preg_match('#^/categories/([0-9]+)$#', $uri, $matches)) {
 }
 
 // GET - subcategoriile unei categorii
-if (preg_match('#^/categories/([0-9]+)/children$#', $uri, $matches)
-    && $method === 'GET') {
+if (
+    preg_match('#^/categories/([0-9]+)/children$#', $uri, $matches)
+    && $method === 'GET'
+) {
 
     $categoryId = (int) $matches[1];
 
@@ -103,8 +109,10 @@ if (preg_match('#^/categories/([0-9]+)/children$#', $uri, $matches)
 // - 24 este ID-ul categoriei.
 // - CategoryController::products() caută produsele categoriei.
 // - exit oprește executarea după trimiterea răspunsului.
-if (preg_match('#^/categories/([0-9]+)/products$#', $uri, $matches)
-    && $method === 'GET') {
+if (
+    preg_match('#^/categories/([0-9]+)/products$#', $uri, $matches)
+    && $method === 'GET'
+) {
 
     $categoryId = (int) $matches[1];
 

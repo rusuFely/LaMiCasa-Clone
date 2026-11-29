@@ -29,7 +29,7 @@
                     BRANDURI
                 </a>
                 <a href="#contacts" style="padding:0 12px; border-left:1px solid #d4d4d4" class="transition-colors hover:text-orange-500 focus-visible:text-orange-500">
-                    CONTACTE
+                    CONT ACTE
                 </a>
             </nav>
 

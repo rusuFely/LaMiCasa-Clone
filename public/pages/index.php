@@ -93,7 +93,7 @@ $discountProducts = array_slice($discountProducts, 0, 5);
     </main>
 
     <!-- Newsletter și informații -->
-
+    <?php require __DIR__ . '/../components/contacts.php'; ?>
     <!-- Footer -->
     <?php require __DIR__ . '/../components/footer.php'; ?>
 

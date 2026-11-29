@@ -15,37 +15,37 @@
             <!-- Rețele sociale -->
             <div class="flex flex-wrap items-center gap-1.5">
 
-                <a href="#"
+                <a href="https://www.facebook.com/people/La-Mi-Casa/61557933604452/" target="_blank"
                     aria-label="Facebook"
                     class="flex h-7 w-7 items-center justify-center rounded bg-[#3b5998] text-sm text-white transition-opacity hover:opacity-75">
                     <i class="fa-brands fa-facebook-f"></i>
                 </a>
 
-                <a href="#"
+                <a href="https://www.instagram.com/lami_casa" target="_blank"
                     aria-label="Instagram"
                     class="flex h-7 w-7 items-center justify-center rounded bg-[#8a4937] text-sm text-white transition-opacity hover:opacity-75">
                     <i class="fa-brands fa-instagram"></i>
                 </a>
 
-                <a href="#"
+                <a href="https://wa.me/37369770600" target="_blank"
                     aria-label="WhatsApp"
                     class="flex h-7 w-7 items-center justify-center rounded bg-[#1fbea5] text-sm text-white transition-opacity hover:opacity-75">
                     <i class="fa-brands fa-whatsapp"></i>
                 </a>
 
-                <a href="#"
+                <a href="https://www.tiktok.com/@la.mi.casa" target="_blank"
                     aria-label="TikTok"
                     class="flex h-7 w-7 items-center justify-center rounded bg-black text-sm text-white transition-opacity hover:opacity-75">
                     <i class="fa-brands fa-tiktok"></i>
                 </a>
 
-                <a href="#"
+                <a href="https://t.me/+37369770600" target="_blank"
                     aria-label="Telegram"
                     class="flex h-7 w-7 items-center justify-center rounded bg-[#36aee2] text-sm text-white transition-opacity hover:opacity-75">
                     <i class="fa-brands fa-telegram"></i>
                 </a>
 
-                <a href="#"
+                <a href="viber://chat?number=%2B37369770600" target="_blank"
                     aria-label="Viber"
                     class="flex h-7 w-7 items-center justify-center rounded bg-[#80509b] text-sm text-white transition-opacity hover:opacity-75">
                     <i class="fa-brands fa-viber"></i>
@@ -71,7 +71,7 @@
                 și curat, iar atmosfera din ea va fi una care va aduce lumină
                 și liniște interioară.
 
-                <a href="#"
+                <a href="/pages/about.php"
                     class="italic text-orange-500 hover:text-orange-600 hover:underline">
                     Arată mai mult..
                 </a>

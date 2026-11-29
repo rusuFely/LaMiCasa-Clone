@@ -18,17 +18,17 @@
 
             <!-- Linkuri -->
             <nav class="desktop-top-nav flex items-center whitespace-nowrap font-condensed">
-                <a href="#" style="padding:0 12px" class="transition-colors hover:text-orange-500 focus-visible:text-orange-500">
+                <a href="/pages/about.php" style="padding:0 12px" class="transition-colors hover:text-orange-500 focus-visible:text-orange-500">
                     DESPRE NOI
                 </a>
-                <a href="#" style="padding:0 12px; border-left:1px solid #d4d4d4" class="transition-colors hover:text-orange-500 focus-visible:text-orange-500">
+                <a href="/pages/delivery.php" style="padding:0 12px; border-left:1px solid #d4d4d4" class="transition-colors hover:text-orange-500 focus-visible:text-orange-500">
                     LIVRARE ȘI ACHITARE
                 </a>
                 <a href="/pages/brands.php"
                     class="border-l border-gray-300 px-3 transition-colors hover:text-orange-500 focus-visible:text-orange-500">
                     BRANDURI
                 </a>
-                <a href="#" style="padding:0 12px; border-left:1px solid #d4d4d4" class="transition-colors hover:text-orange-500 focus-visible:text-orange-500">
+                <a href="#contacts" style="padding:0 12px; border-left:1px solid #d4d4d4" class="transition-colors hover:text-orange-500 focus-visible:text-orange-500">
                     CONTACTE
                 </a>
             </nav>
@@ -36,32 +36,32 @@
             <!-- Rețele sociale -->
             <div class="flex items-center gap-3 text-sm text-[#666]">
 
-                <a href="#" aria-label="Facebook"
+                <a href="https://www.facebook.com/people/La-Mi-Casa/61557933604452/" target="_blank" aria-label="Facebook"
                     class="transition-colors hover:text-orange-500">
                     <i class="fa-brands fa-facebook-f"></i>
                 </a>
 
-                <a href="#" aria-label="Instagram"
+                <a href="https://www.instagram.com/lami_casa" target="_blank" aria-label="Instagram"
                     class="transition-colors hover:text-orange-500">
                     <i class="fa-brands fa-instagram"></i>
                 </a>
 
-                <a href="#" aria-label="WhatsApp"
+                <a href="https://wa.me/37369770600" target="_blank" aria-label="WhatsApp"
                     class="transition-colors hover:text-orange-500">
                     <i class="fa-brands fa-whatsapp"></i>
                 </a>
 
-                <a href="#" aria-label="TikTok"
+                <a href="https://www.tiktok.com/@la.mi.casa" target="_blank" aria-label="TikTok"
                     class="transition-colors hover:text-orange-500">
                     <i class="fa-brands fa-tiktok"></i>
                 </a>
 
-                <a href="#" aria-label="Telegram"
+                <a href="https://t.me/+37369770600" target="_blank" aria-label="Telegram"
                     class="transition-colors hover:text-orange-500">
                     <i class="fa-brands fa-telegram"></i>
                 </a>
 
-                <a href="#" aria-label="Viber"
+                <a href="viber://chat?number=%2B37369770600" target="_blank" aria-label="Viber"
                     class="transition-colors hover:text-orange-500">
                     <i class="fa-brands fa-viber"></i>
                 </a>

@@ -24,7 +24,8 @@
                 <a href="#" style="padding:0 12px; border-left:1px solid #d4d4d4" class="transition-colors hover:text-orange-500 focus-visible:text-orange-500">
                     LIVRARE ȘI ACHITARE
                 </a>
-                <a href="#" style="padding:0 12px; border-left:1px solid #d4d4d4" class="transition-colors hover:text-orange-500 focus-visible:text-orange-500">
+                <a href="/pages/brands.php"
+                    class="border-l border-gray-300 px-3 transition-colors hover:text-orange-500 focus-visible:text-orange-500">
                     BRANDURI
                 </a>
                 <a href="#" style="padding:0 12px; border-left:1px solid #d4d4d4" class="transition-colors hover:text-orange-500 focus-visible:text-orange-500">

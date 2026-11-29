@@ -37,6 +37,7 @@ class Brand
         string $slug,
         ?string $logo
     ): int {
+
         $stmt = $this->db->prepare(
             "INSERT INTO brands (name, slug, logo)
              VALUES (?, ?, ?)"
@@ -54,6 +55,7 @@ class Brand
         string $slug,
         ?string $logo
     ): void {
+
         $stmt = $this->db->prepare(
             "UPDATE brands
              SET name = ?, slug = ?, logo = ?
@@ -61,5 +63,43 @@ class Brand
         );
 
         $stmt->execute([$name, $slug, $logo, $id]);
+    }
+
+    // Verifica daca brandul are produse asociate.
+    public function hasProducts(int $id): bool
+    {
+        $stmt = $this->db->prepare(
+            "SELECT COUNT(*)
+             FROM products
+             WHERE brand_id = ?"
+        );
+
+        $stmt->execute([$id]);
+
+        return $stmt->fetchColumn() > 0;
+    }
+
+    // Verifica daca logoul mai este utilizat.
+    public function hasLogo(string $logo): bool
+    {
+        $stmt = $this->db->prepare(
+            "SELECT COUNT(*)
+             FROM brands
+             WHERE logo = ?"
+        );
+
+        $stmt->execute([$logo]);
+
+        return $stmt->fetchColumn() > 0;
+    }
+
+    // Sterge un brand.
+    public function delete(int $id): void
+    {
+        $stmt = $this->db->prepare(
+            "DELETE FROM brands WHERE id = ?"
+        );
+
+        $stmt->execute([$id]);
     }
 }

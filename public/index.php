@@ -178,15 +178,22 @@ if ($uri === '/brands' && $method === 'POST') {
     exit;
 }
 
-// POST - actualizare brand (ADMIN)
-if (
-    preg_match('#^/brands/([0-9]+)$#', $uri, $matches)
-    && $method === 'POST'
-) {
+// Rute pentru un brand dupa ID
+if (preg_match('#^/brands/([0-9]+)$#', $uri, $matches)) {
+
     $brandId = (int) $matches[1];
 
-    BrandController::store($pdo, $brandId);
-    exit;
+    // POST - actualizare brand (ADMIN)
+    if ($method === 'POST') {
+        BrandController::store($pdo, $brandId);
+        exit;
+    }
+
+    // DELETE - stergere brand (ADMIN)
+    if ($method === 'DELETE') {
+        BrandController::destroy($pdo, $brandId);
+        exit;
+    }
 }
 
 

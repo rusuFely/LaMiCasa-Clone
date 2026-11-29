@@ -1,8 +1,9 @@
 <?php
 
-// Clasa responsabila de incarcarea imaginilor.
+// Clasa responsabila de incarcarea si stergerea imaginilor.
 class ImageUpload
 {
+    // Incarca o imagine.
     public static function upload(
         ?array $file,
         string $folder
@@ -59,5 +60,37 @@ class ImageUpload
         }
 
         return '/assets/' . $folder . '/' . $fileName;
+    }
+
+    // Sterge o imagine din folderul indicat.
+    public static function delete(
+        ?string $imagePath,
+        string $folder
+    ): void {
+
+        // Daca nu exista imagine, nu avem ce sterge.
+        if (!$imagePath) {
+            return;
+        }
+
+        // Verificam daca imaginea apartine folderului permis.
+        $fileName = basename($imagePath);
+
+        $expectedPath = '/assets/' . $folder . '/' . $fileName;
+
+        if ($imagePath !== $expectedPath) {
+            return;
+        }
+
+        // Construim calea fizica spre imagine.
+        $filePath = __DIR__ . '/../../public' . $imagePath;
+
+        // Stergem imaginea daca exista.
+        if (is_file($filePath) && !is_link($filePath)) {
+
+            if (!unlink($filePath)) {
+                error_log("Failed to delete image: " . $imagePath);
+            }
+        }
     }
 }

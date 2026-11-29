@@ -2,84 +2,10 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     // ==========================================
-    // 1. DATE TEMPORARE
+    // 1. DATE DIN API
     // ==========================================
 
-    const categories = [
-        {
-            name: "Igiena personală",
-            children: [
-                { name: "Corp" },
-                { name: "Deodorante/Antiperspirante" },
-                { name: "Diverse" },
-                { name: "Gel de duș" },
-                { name: "Igiena copii" },
-                { name: "Igiena intimă" },
-                {
-                    name: "Igiena orală",
-                    children: [
-                        { name: "Apă de gură" },
-                        { name: "Pastă de dinți" },
-                        { name: "Periuță de dinți" }
-                    ]
-                },
-                {
-                    name: "Îngrijire păr",
-                    children: [
-                        { name: "Balsam/Conditioner" },
-                        { name: "Șampon" }
-                    ]
-                },
-                { name: "Parfumerie" },
-                { name: "Pentru/după bărbierit" },
-                { name: "Săpun" },
-                { name: "Săpun lichid" },
-                { name: "Seturi" }
-            ]
-        },
-        {
-            name: "Produse pentru casă",
-            children: [
-                {
-                    name: "Bucătărie",
-                    children: [
-                        { name: "Bureți" },
-                        { name: "Degresanți" },
-                        { name: "Detergenți pentru mașina de spălat vase" },
-                        { name: "Detergenți pentru vase" },
-                        { name: "Folie și pungi alimentare" }
-                    ]
-                },
-                { name: "Detergenți universali" },
-                { name: "Diverse" },
-                { name: "Lavete/Mop" },
-                { name: "Odorizante" },
-                { name: "Pisici" },
-                {
-                    name: "Produse din hârtie",
-                    children: [
-                        { name: "Hârtie igienică" },
-                        { name: "Prosoape pentru bucătărie" }
-                    ]
-                },
-                { name: "Saci menajeri" },
-                { name: "Soluții desfundat țevi" },
-                { name: "Soluții îngrijire baie și WC" },
-                { name: "Soluții îngrijire mobilă" }
-            ]
-        },
-        {
-            name: "Spălarea și întreținerea rufelor",
-            children: [
-                { name: "Aditivi" },
-                { name: "Clătitor rufe" },
-                { name: "Detergenți" },
-                { name: "Înălbitor" },
-                { name: "Parfum rufe" }
-            ]
-        },
-        { name: "Transport pentru copii" }
-    ];
+    let categories = [];
 
     // ==========================================
     // 2. ELEMENTE HTML
@@ -124,12 +50,80 @@ document.addEventListener("DOMContentLoaded", () => {
     // 3. FUNCȚII COMUNE
     // ==========================================
 
-    function itemLink(name, classes = "") {
+    function itemLink(name, classes = "", href = "#") {
         const link = document.createElement("a");
-        link.href = "#";
+        link.href = href;
         link.textContent = name;
         link.className = classes;
         return link;
+    }
+
+    // Adresa paginii de catalog (filtrare dupa slug).
+    function categoryUrl(category) {
+        return "/pages/catalog.php?category=" + encodeURIComponent(category.slug);
+    }
+
+    // Transformam lista din MySQL intr-o ierarhie.
+    async function loadCategories() {
+        try {
+            const res = await fetch("/index.php/categories", { cache: "no-store" });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error("Nu s-au putut incarca categoriile.");
+            }
+
+            const all = data.categories;
+            categories = [];
+
+            for (const category of all) {
+                category.children = [];
+            }
+
+            for (const category of all) {
+                if (category.parent_id === null) {
+                    categories.push(category);
+                } else {
+                    const parent = all.find(item => Number(item.id) === Number(category.parent_id));
+                    if (parent) {
+                        parent.children.push(category);
+                    }
+                }
+            }
+
+            mobilePath = [];
+            renderDesktopCategories();
+            renderMobile();
+        } catch (error) {
+            desktopCategories.textContent = "Categoriile nu sunt disponibile.";
+            mobileCategories.textContent = "Categoriile nu sunt disponibile.";
+            console.error(error);
+        }
+    }
+
+    // Incarcam brandurile din baza de date.
+    async function loadBrands() {
+        try {
+            const res = await fetch("/index.php/brands", { cache: "no-store" });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error("Nu s-au putut incarca brandurile.");
+            }
+
+            brandsContent.replaceChildren();
+            const brands = data.brands.sort((a, b) => a.name.localeCompare(b.name, "ro"));
+
+            for (const brand of brands) {
+                const link = itemLink(
+                    brand.name,
+                    "block border-b border-gray-200 px-5 py-4 hover:bg-gray-100 hover:text-orange-500 focus-visible:text-orange-500",
+                    "/pages/catalog.php?brand=" + encodeURIComponent(brand.slug)
+                );
+                brandsContent.append(link);
+            }
+        } catch (error) {
+            brandsContent.textContent = "Brandurile nu sunt disponibile.";
+            console.error(error);
+        }
     }
 
     function arrow() {
@@ -197,7 +191,8 @@ document.addEventListener("DOMContentLoaded", () => {
         items.forEach(item => {
             const link = itemLink(
                 item.name,
-                "block px-5 py-3 text-gray-500 transition-colors duration-150 hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500 active:text-orange-600"
+                "block px-5 py-3 text-gray-500 transition-colors duration-150 hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500 active:text-orange-600",
+                categoryUrl(item)
             );
 
             desktopThird.append(link);
@@ -222,7 +217,8 @@ document.addEventListener("DOMContentLoaded", () => {
         items.forEach(item => {
             const link = itemLink(
                 item.name,
-                "flex items-center justify-between gap-3 px-5 py-2.5 text-gray-500 transition-colors duration-150 hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500 active:text-orange-600"
+                "flex items-center justify-between gap-3 px-5 py-2.5 text-gray-500 transition-colors duration-150 hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500 active:text-orange-600",
+                categoryUrl(item)
             );
 
             if (item.children?.length) {
@@ -238,11 +234,6 @@ document.addEventListener("DOMContentLoaded", () => {
             link.addEventListener("mouseenter", activate);
             link.addEventListener("focus", activate);
 
-            // Clickul nu deschide submeniul
-            link.addEventListener("click", event => {
-                event.preventDefault();
-            });
-
             desktopSub.append(link);
         });
 
@@ -253,31 +244,31 @@ document.addEventListener("DOMContentLoaded", () => {
     // 6. DESKTOP - NIVELUL 1
     // ==========================================
 
-    categories.forEach(category => {
-        const link = itemLink(
-            category.name,
-            "flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-3 font-semibold transition-colors duration-150 hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500 active:text-orange-600"
-        );
+    function renderDesktopCategories() {
+        desktopCategories.replaceChildren();
+        categories.forEach(category => {
+            const link = itemLink(
+                category.name,
+                "flex items-center justify-between gap-3 border-b border-gray-200 px-4 py-3 font-semibold transition-colors duration-150 hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500 active:text-orange-600",
+                categoryUrl(category)
+            );
 
-        if (category.children?.length) {
-            link.append(arrow());
-        }
+            if (category.children?.length) {
+                link.append(arrow());
+            }
 
-        // HOVER: deschide nivelul 2
-        function activate() {
-            setActiveItem(desktopCategories, link);
-            renderDesktopSub(category.children);
-        }
+            // HOVER: deschide nivelul 2
+            function activate() {
+                setActiveItem(desktopCategories, link);
+                renderDesktopSub(category.children);
+            }
 
-        link.addEventListener("mouseenter", activate);
-        link.addEventListener("focus", activate);
+            link.addEventListener("mouseenter", activate);
+            link.addEventListener("focus", activate);
 
-        link.addEventListener("click", event => {
-            event.preventDefault();
+            desktopCategories.append(link);
         });
-
-        desktopCategories.append(link);
-    });
+    }
 
     // ==========================================
     // 7. DESKTOP - DESCHIDERE CATALOG
@@ -392,7 +383,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const link = itemLink(
                 item.name.toLocaleUpperCase("ro-RO"),
-                "flex flex-1 items-center px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500 active:text-orange-600"
+                "flex flex-1 items-center px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500 active:text-orange-600",
+                categoryUrl(item)
             );
 
             row.append(link);
@@ -516,6 +508,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Inițializare mobil
-    renderMobile();
+    // Incarcam datele la deschiderea paginii.
+    loadCategories();
+    loadBrands();
 });

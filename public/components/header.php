@@ -486,21 +486,7 @@
         <nav id="brands-content"
             aria-label="Branduri"
             class="hidden font-condensed text-sm">
-
-            <a href="#"
-                class="block border-b border-gray-200 px-5 py-4 transition-colors hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500">
-                Brand 1
-            </a>
-
-            <a href="#"
-                class="block border-b border-gray-200 px-5 py-4 transition-colors hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500">
-                Brand 2
-            </a>
-
-            <a href="#"
-                class="block border-b border-gray-200 px-5 py-4 transition-colors hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500">
-                Brand 3
-            </a>
+            <!-- Branduri incarcate din API -->
         </nav>
 
     </aside>

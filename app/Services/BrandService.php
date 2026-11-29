@@ -1,6 +1,7 @@
 <?php
 
 require_once __DIR__ . '/../Models/Brand.php';
+require_once __DIR__ . '/../Other/ImageUpload.php';
 
 class BrandService
 {
@@ -38,60 +39,6 @@ class BrandService
         }
     }
 
-    // Incarca imaginea si returneaza calea acesteia.
-    private function uploadLogo(?array $file): ?string
-    {
-        if (!$file || $file['error'] === UPLOAD_ERR_NO_FILE) {
-            return null;
-        }
-
-        if ($file['error'] !== UPLOAD_ERR_OK) {
-            throw new InvalidArgumentException(
-                "Logo upload failed."
-            );
-        }
-
-        if ($file['size'] > 2 * 1024 * 1024) {
-            throw new InvalidArgumentException(
-                "Logo must not exceed 2 MB."
-            );
-        }
-        $allowedTypes = [
-            'image/jpeg' => 'jpg',
-            'image/png' => 'png',
-            'image/webp' => 'webp',
-            'image/gif' => 'gif',
-            'image/avif' => 'avif',
-            'image/bmp' => 'bmp',
-            'image/x-ms-bmp' => 'bmp',
-            'image/x-icon' => 'ico',
-            'image/vnd.microsoft.icon' => 'ico',
-            'image/svg+xml' => 'svg'
-        ];
-        $mimeType = mime_content_type($file['tmp_name']);
-
-        if (!isset($allowedTypes[$mimeType])) {
-            throw new InvalidArgumentException(
-                "Unsupported or invalid image."
-            );
-        }
-
-        $fileName = uniqid('brand_') . '.' . $allowedTypes[$mimeType];
-
-        $directory = __DIR__ . '/../../public/assets/brands/';
-
-        if (!move_uploaded_file(
-            $file['tmp_name'],
-            $directory . $fileName
-        )) {
-            throw new RuntimeException(
-                "Failed to save logo."
-            );
-        }
-
-        return '/assets/brands/' . $fileName;
-    }
-
     // Creeaza un brand.
     public function create(
         string $name,
@@ -102,8 +49,7 @@ class BrandService
         $slug = trim($slug);
 
         $this->validate($name, $slug);
-
-        $logo = $this->uploadLogo($file);
+        $logo = ImageUpload::upload($file, 'brands');
 
         return $this->brandModel->create($name, $slug, $logo);
     }
@@ -139,8 +85,7 @@ class BrandService
         }
 
         // Daca a fost incarcat un logo nou, il folosim pe acesta.
-        $newLogo = $this->uploadLogo($file);
-
+        $newLogo = ImageUpload::upload($file, 'brands');
         if ($newLogo !== null) {
             $logo = $newLogo;
         }

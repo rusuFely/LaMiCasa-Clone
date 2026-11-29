@@ -15,29 +15,41 @@ $uri = $uri ?: '/';
 
 $method = $_SERVER['REQUEST_METHOD'];
 
+
+// ==================== USERS ====================
+
+// POST - inregistrare utilizator
 if ($uri === '/users/register' && $method === 'POST') {
     UserController::register($pdo);
     exit;
 }
 
+// POST - autentificare utilizator
 if ($uri === '/users/login' && $method === 'POST') {
     UserController::login($pdo);
     exit;
 }
 
+// GET - datele utilizatorului autentificat
 if ($uri === '/users/me' && $method === 'GET') {
     UserController::me($pdo);
     exit;
 }
 
+// PUT - actualizarea profilului
 if ($uri === '/users/me' && $method === 'PUT') {
     UserController::update($pdo);
+    exit;
 }
 
+// POST - deconectare utilizator
 if ($uri === '/users/logout' && $method === 'POST') {
     UserController::logout();
     exit;
 }
+
+
+// ==================== PRODUCTS ====================
 
 // GET - toate produsele
 if ($uri === '/products' && $method === 'GET') {
@@ -45,7 +57,7 @@ if ($uri === '/products' && $method === 'GET') {
     exit;
 }
 
-// POST - creare produs
+// POST - creare produs (ADMIN)
 if ($uri === '/products' && $method === 'POST') {
     ProductController::store($pdo);
     exit;
@@ -53,6 +65,7 @@ if ($uri === '/products' && $method === 'POST') {
 
 // Rute pentru un produs dupa ID
 if (preg_match('#^/products/([0-9]+)$#', $uri, $matches)) {
+
     $productId = (int) $matches[1];
 
     // GET - detalii produs
@@ -61,18 +74,21 @@ if (preg_match('#^/products/([0-9]+)$#', $uri, $matches)) {
         exit;
     }
 
-    // PUT sau POST - actualizare produs
+    // PUT sau POST - actualizare produs (ADMIN)
     if ($method === 'PUT' || $method === 'POST') {
         ProductController::update($pdo, $productId);
         exit;
     }
 
-    // DELETE - stergere produs
+    // DELETE - stergere produs (ADMIN)
     if ($method === 'DELETE') {
         ProductController::destroy($pdo, $productId);
         exit;
     }
 }
+
+
+// ==================== CATEGORIES ====================
 
 // GET - toate categoriile
 if ($uri === '/categories' && $method === 'GET') {
@@ -80,13 +96,32 @@ if ($uri === '/categories' && $method === 'GET') {
     exit;
 }
 
+// POST - creare categorie (ADMIN)
+if ($uri === '/categories' && $method === 'POST') {
+    CategoryController::store($pdo);
+    exit;
+}
+
 // Rute pentru o categorie dupa ID
 if (preg_match('#^/categories/([0-9]+)$#', $uri, $matches)) {
+
     $categoryId = (int) $matches[1];
 
-    // GET - o categorie
+    // GET - detalii categorie
     if ($method === 'GET') {
         CategoryController::show($pdo, $categoryId);
+        exit;
+    }
+
+    // POST - actualizare categorie (ADMIN)
+    if ($method === 'POST') {
+        CategoryController::store($pdo, $categoryId);
+        exit;
+    }
+
+    // DELETE - stergere categorie (ADMIN)
+    if ($method === 'DELETE') {
+        CategoryController::destroy($pdo, $categoryId);
         exit;
     }
 }
@@ -96,61 +131,70 @@ if (
     preg_match('#^/categories/([0-9]+)/children$#', $uri, $matches)
     && $method === 'GET'
 ) {
-
     $categoryId = (int) $matches[1];
 
     CategoryController::children($pdo, $categoryId);
     exit;
 }
 
-// GET - produsele unei categorii.
-// Ce face?
-// Când Postman trimite:
-
-// GET /categories/24/products
-// - 24 este ID-ul categoriei.
-// - CategoryController::products() caută produsele categoriei.
-// - exit oprește executarea după trimiterea răspunsului.
+// GET - produsele categoriei si subcategoriilor sale
 if (
     preg_match('#^/categories/([0-9]+)/products$#', $uri, $matches)
     && $method === 'GET'
 ) {
-
     $categoryId = (int) $matches[1];
 
     CategoryController::products($pdo, $categoryId);
     exit;
 }
 
-// ADDRESSES
 
+// ==================== ADDRESSES ====================
+
+// GET - adresa utilizatorului autentificat
 if ($uri === '/addresses/me' && $method === 'GET') {
     AddressController::me($pdo);
+    exit;
 }
 
+// POST - salvarea sau actualizarea adresei
 if ($uri === '/addresses/me' && $method === 'POST') {
     AddressController::save($pdo);
+    exit;
 }
 
-// Brands
-if ($uri === '/brands' && $method === 'GET') { // acces public
+
+// ==================== BRANDS ====================
+
+// GET - toate brandurile
+if ($uri === '/brands' && $method === 'GET') {
     BrandController::index($pdo);
+    exit;
 }
 
+// POST - creare brand (ADMIN)
 if ($uri === '/brands' && $method === 'POST') {
-    BrandController::store($pdo); // acces admin
+    BrandController::store($pdo);
+    exit;
 }
 
+// POST - actualizare brand (ADMIN)
 if (
-    preg_match('#^/brands/(\d+)$#', $uri, $matches)
+    preg_match('#^/brands/([0-9]+)$#', $uri, $matches)
     && $method === 'POST'
 ) {
+    $brandId = (int) $matches[1];
 
-    BrandController::store($pdo, (int) $matches[1]);
+    BrandController::store($pdo, $brandId);
+    exit;
 }
 
+
+// ==================== 404 NOT FOUND ====================
+
+// Raspuns pentru rutele inexistente
 http_response_code(404);
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 
 echo json_encode([
     'success' => false,

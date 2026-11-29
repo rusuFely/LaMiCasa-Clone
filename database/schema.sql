@@ -13,7 +13,6 @@ CREATE TABLE categories (
     name VARCHAR(150) NOT NULL,
     slug VARCHAR(150) UNIQUE NOT NULL,
     parent_id INT DEFAULT NULL,
-    image VARCHAR(255) DEFAULT NULL,
     is_featured BOOLEAN DEFAULT FALSE,
 
     FOREIGN KEY (parent_id) REFERENCES categories(id)

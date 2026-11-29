@@ -1,15 +1,18 @@
 <?php
 
 // Model - operatiunile SQL pentru tabelul categories.
-class Category {
+class Category
+{
     private PDO $db;
 
-    public function __construct(PDO $db) {
+    public function __construct(PDO $db)
+    {
         $this->db = $db;
     }
 
     // Returneaza toate categoriile.
-    public function findAll(): array {
+    public function findAll(): array
+    {
         $stmt = $this->db->query(
             "SELECT * FROM categories ORDER BY id ASC"
         );
@@ -18,7 +21,8 @@ class Category {
     }
 
     // Returneaza o categorie dupa ID.
-    public function findById(int $id): ?array {
+    public function findById(int $id): ?array
+    {
         $stmt = $this->db->prepare(
             "SELECT * FROM categories WHERE id = ? LIMIT 1"
         );
@@ -31,7 +35,8 @@ class Category {
     }
 
     // Returneaza subcategoriile unei categorii.
-    public function findChildren(int $parentId): array {
+    public function findChildren(int $parentId): array
+    {
         $stmt = $this->db->prepare(
             "SELECT * FROM categories
              WHERE parent_id = ?
@@ -43,70 +48,109 @@ class Category {
         return $stmt->fetchAll();
     }
 
-// Produsele categoriei si ale subcategoriilor directe.
-// Ce am schimbat?
-// - category_id = ? — caută produsele categoriei 2.
-// - SELECT id FROM categories WHERE parent_id = ? — găsește subcategoriile categoriei 2, inclusiv 24.
-// - DISTINCT — împiedică afișarea aceluiași produs de două ori.
-// Important: această variantă include doar subcategoriile directe, nu și al treilea nivel al ierarhiei. Vom verifica separat dacă avem nevoie de acesta.
-// Ce am adăugat?
-// Doar o condiție pentru nivelul 3:
-// - categories.id = ? — produsele categoriei selectate.
-// - categories.parent_id = ? — produsele subcategoriilor.
-// - categories.parent_id IN (...) — produsele sub-subcategoriilor.
-// Cele trei semne ? primesc același ID al categoriei selectate.
-public function findProducts(int $categoryId): array {
-
-    $stmt = $this->db->prepare("
-        SELECT DISTINCT products.*
-        FROM products, product_categories, categories
-        WHERE products.id = product_categories.product_id
-        AND product_categories.category_id = categories.id
-        AND (
-            categories.id = ?
-            OR categories.parent_id = ?
-            OR categories.parent_id IN (
-                SELECT id FROM categories WHERE parent_id = ?
+    // Returneaza produsele categoriei si ale subcategoriilor
+    // din maximum trei niveluri.
+    public function findProducts(int $categoryId): array
+    {
+        $stmt = $this->db->prepare("
+            SELECT DISTINCT products.*
+            FROM products, product_categories, categories
+            WHERE products.id = product_categories.product_id
+            AND product_categories.category_id = categories.id
+            AND (
+                categories.id = ?
+                OR categories.parent_id = ?
+                OR categories.parent_id IN (
+                    SELECT id FROM categories WHERE parent_id = ?
+                )
             )
-        )
+        ");
+
+        $stmt->execute([
+            $categoryId,
+            $categoryId,
+            $categoryId
+        ]);
+
+        return $stmt->fetchAll();
+    }
+
+    // Creeaza o categorie.
+    public function create(array $data): int
+    {
+        $stmt = $this->db->prepare("
+            INSERT INTO categories
+            (name, slug, parent_id, is_featured)
+            VALUES (?, ?, ?, ?)
+        ");
+
+        $stmt->execute([
+            $data['name'],
+            $data['slug'],
+            $data['parent_id'],
+            $data['is_featured']
+        ]);
+
+        return (int) $this->db->lastInsertId();
+    }
+
+    // Modifica o categorie.
+    public function update(int $id, array $data): void
+    {
+        $stmt = $this->db->prepare("
+            UPDATE categories
+            SET name = ?,
+                slug = ?,
+                parent_id = ?,
+                is_featured = ?
+            WHERE id = ?
+        ");
+
+        $stmt->execute([
+            $data['name'],
+            $data['slug'],
+            $data['parent_id'],
+            $data['is_featured'],
+            $id
+        ]);
+    }
+
+    // Verifica daca o categorie are subcategorii.
+    public function hasChildren(int $id): bool
+    {
+        $stmt = $this->db->prepare("
+        SELECT COUNT(*)
+        FROM categories
+        WHERE parent_id = ?
     ");
 
-    $stmt->execute([$categoryId, $categoryId, $categoryId]);
+        $stmt->execute([$id]);
 
-    return $stmt->fetchAll();
-}
-// doar 2 nivele
-// public function findProducts(int $categoryId): array {
+        return $stmt->fetchColumn() > 0;
+    }
 
-//     $stmt = $this->db->prepare("
-//         SELECT DISTINCT products.*
-//         FROM products, product_categories, categories
-//         WHERE products.id = product_categories.product_id
-//         AND product_categories.category_id = categories.id
-//         AND (categories.id = ? OR categories.parent_id = ?)
-//     ");
+    // Verifica daca o categorie are produse asociate.
+    public function hasProducts(int $id): bool
+    {
+        $stmt = $this->db->prepare("
+        SELECT COUNT(*)
+        FROM product_categories
+        WHERE category_id = ?
+    ");
 
-//     $stmt->execute([$categoryId, $categoryId]);
+        $stmt->execute([$id]);
 
-//     return $stmt->fetchAll();
-// } 
-// sau
-// // Returneaza produsele categoriei si ale subcategoriilor directe.
-// public function findProducts(int $categoryId): array {
+        return $stmt->fetchColumn() > 0;
+    }
 
-//     $stmt = $this->db->prepare("
-//         SELECT DISTINCT products.*
-//         FROM products
-//         JOIN product_categories
-//             ON products.id = product_categories.product_id
-//         WHERE product_categories.category_id = ?
-//            OR product_categories.category_id IN (
-//                SELECT id FROM categories WHERE parent_id = ?
-//            )
-//     ");
+    // Sterge o categorie.
+    public function delete(int $id): void
+    {
+        $stmt = $this->db->prepare("
+        DELETE FROM categories
+        WHERE id = ?
+    ");
 
-//     $stmt->execute([$categoryId, $categoryId]);
-
-//     return $stmt->fetchAll();
-// }
+        $stmt->execute([$id]);
+    }
 }

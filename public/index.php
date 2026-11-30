@@ -9,6 +9,7 @@ require_once __DIR__ . '/../app/Controllers/CategoryController.php';
 require_once __DIR__ . '/../app/Controllers/AddressController.php';
 require_once __DIR__ . '/../app/Controllers/BrandController.php';
 require_once __DIR__ . '/../app/Controllers/CartController.php';
+require_once __DIR__ . '/../app/Controllers/OrderController.php';
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = preg_replace('#^/index\.php#', '', $uri);
@@ -233,6 +234,23 @@ if (preg_match('#^/cart/([0-9]+)$#', $uri, $matches)) {
         CartController::destroy($pdo, $productId);
         exit;
     }
+}
+
+// ORDERS
+
+if ($uri === '/orders' && $method === 'POST') {
+    OrderController::store($pdo);
+    exit;
+}
+
+if ($uri === '/orders/me' && $method === 'GET') {
+    OrderController::me($pdo);
+    exit;
+}
+
+if ($uri === '/orders' && $method === 'GET') {
+    OrderController::index($pdo);
+    exit;
 }
 
 // ==================== 404 NOT FOUND ====================

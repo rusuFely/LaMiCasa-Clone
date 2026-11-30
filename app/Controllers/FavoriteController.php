@@ -8,7 +8,7 @@ class FavoriteController extends BaseController
     // Afisam lista de favorite.
     public static function index(PDO $pdo): void
     {
-        $userId = self::requireAuth();
+        $userId = self::requireClient($pdo);
 
         $service = new FavoriteService($pdo);
         $favorites = $service->getFavorites($userId);
@@ -23,7 +23,7 @@ class FavoriteController extends BaseController
     // Adaugam produsul in favorite.
     public static function store(PDO $pdo): void
     {
-        $userId = self::requireAuth();
+        $userId = self::requireClient($pdo);
 
         try {
 
@@ -71,7 +71,7 @@ class FavoriteController extends BaseController
     // Eliminam produsul din favorite.
     public static function destroy(PDO $pdo, int $productId): void
     {
-        $userId = self::requireAuth();
+        $userId = self::requireClient($pdo);
 
         $service = new FavoriteService($pdo);
         $service->remove($userId, $productId);

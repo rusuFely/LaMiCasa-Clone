@@ -8,6 +8,7 @@ class CartController extends BaseController
     // Afiseaza cosul.
     public static function index(PDO $pdo): void
     {
+        self::requireCustomer($pdo);
         $service = new CartService($pdo);
 
         self::jsonResponse([
@@ -19,6 +20,7 @@ class CartController extends BaseController
     // Adauga un produs in cos.
     public static function store(PDO $pdo): void
     {
+        self::requireCustomer($pdo);
         try {
             $data = self::getRequestData();
 
@@ -61,6 +63,7 @@ class CartController extends BaseController
         PDO $pdo,
         int $productId
     ): void {
+        self::requireCustomer($pdo);
         try {
             $data = self::getRequestData();
 
@@ -98,6 +101,7 @@ class CartController extends BaseController
         PDO $pdo,
         int $productId
     ): void {
+        self::requireCustomer($pdo);
         $service = new CartService($pdo);
 
         self::jsonResponse([
@@ -110,6 +114,7 @@ class CartController extends BaseController
     // Goleste cosul.
     public static function clear(PDO $pdo): void
     {
+        self::requireCustomer($pdo);
         $service = new CartService($pdo);
 
         self::jsonResponse([

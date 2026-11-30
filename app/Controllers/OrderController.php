@@ -8,6 +8,7 @@ class OrderController extends BaseController
     // Plasarea comenzii.
     public static function store(PDO $pdo): void
     {
+        self::requireCustomer($pdo);
         try {
 
             $data = self::getRequestData();
@@ -36,16 +37,10 @@ class OrderController extends BaseController
     }
 
     // Comenzile clientului autentificat.
+    // Comenzile clientului autentificat.
     public static function me(PDO $pdo): void
     {
-        $userId = $_SESSION['user_id'] ?? null;
-
-        if (!$userId) {
-            self::jsonResponse([
-                'success' => false,
-                'message' => 'Authentication required.'
-            ], 401);
-        }
+        $userId = self::requireClient($pdo);
 
         $service = new OrderService($pdo);
 
@@ -54,7 +49,6 @@ class OrderController extends BaseController
             'orders' => $service->getUserOrders($userId)
         ]);
     }
-
     // Toate comenzile pentru administrator.
     public static function index(PDO $pdo): void
     {

@@ -1,3 +1,14 @@
+<?php
+
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../app/Services/CartService.php';
+
+// Preluam informatiile cosului pentru header.
+$headerCartService = new CartService($pdo);
+$headerCart = $headerCartService->getCart();
+
+?>
+
 <header id="site-header" class="sticky top-0 z-40 w-full bg-white">
 
     <!-- ===================================== -->
@@ -281,7 +292,8 @@
             </a>
 
             <!-- Cos -->
-            <a href="#"
+            <!-- Cos -->
+            <a href="/pages/cart.php"
                 aria-label="Coșul meu"
                 class="flex items-center gap-2 transition-colors hover:text-orange-500 focus-visible:text-orange-500">
 
@@ -291,14 +303,18 @@
 
                     <span id="cart-count"
                         class="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#80b82a] px-1 text-[10px] font-bold text-white">
-                        0
+
+                        <?= $headerCart['count'] ?>
+
                     </span>
 
                 </span>
 
                 <span id="cart-total"
                     class="whitespace-nowrap text-sm text-gray-700">
-                    0.00 MDL
+
+                    <?= number_format($headerCart['subtotal'], 2, '.', '') ?> MDL
+
                 </span>
 
             </a>
@@ -399,14 +415,17 @@
 
                 </button>
 
-                <a href="#"
+                <a href="/pages/cart.php"
                     aria-label="Coșul meu"
                     class="relative text-xl text-[#444] transition-colors hover:text-orange-500 focus-visible:text-orange-500 active:text-orange-600">
 
                     <i class="fa-solid fa-bag-shopping"></i>
 
-                    <span class="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#80b82a] px-1 text-[10px] font-bold text-white">
-                        0
+                    <span id="mobile-cart-count"
+                        class="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#80b82a] px-1 text-[10px] font-bold text-white">
+
+                        <?= $headerCart['count'] ?>
+
                     </span>
 
                 </a>

@@ -17,7 +17,7 @@
         <span class="text-[10px]">Lista de dorințe</span>
     </a>
 
-    <a href="/pages/cart.php"
+    <a href="/pages/cart.php">
         class="flex flex-col items-center gap-1 py-2 text-gray-700 hover:text-orange-500">
         <span class="relative">
             <i class="fa-solid fa-bag-shopping text-lg"></i>

@@ -76,6 +76,13 @@ productCards.forEach(card => {
                     cartCount.textContent = data.cart.count;
                 }
 
+                // Actualizam contorul din header-ul mobil.
+                const mobileCartCount = document.querySelector("#mobile-cart-count");
+
+                if (mobileCartCount) {
+                    mobileCartCount.textContent = data.cart.count;
+                }
+
                 // Actualizam suma produselor din header.
                 const cartTotal = document.querySelector("#cart-total");
 

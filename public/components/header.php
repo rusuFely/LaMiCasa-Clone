@@ -2,10 +2,47 @@
 
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../app/Services/CartService.php';
+require_once __DIR__ . '/../../app/Models/User.php';
+require_once __DIR__ . '/../../app/Services/FavoriteService.php';
 
-// Preluam informatiile cosului pentru header.
+// Preluam informatiile cosului.
 $headerCartService = new CartService($pdo);
 $headerCart = $headerCartService->getCart();
+
+// Linkul implicit pentru vizitatori.
+$accountLink = '/pages/login.php';
+$accountLabel = 'AUTENTIFICARE / ÎNREGISTRARE';
+
+// Verificam daca utilizatorul este autentificat.
+if (isset($_SESSION['user_id'])) {
+
+    $userModel = new User($pdo);
+    $headerUser = $userModel->findById($_SESSION['user_id']);
+
+    if ($headerUser) {
+
+        if ($headerUser['user_type'] === 'ADMIN') {
+            $accountLink = '/pages/admin/index.php';
+            $accountLabel = 'PANOU DE ADMINISTRARE';
+        } else {
+            $accountLink = '/pages/account.php';
+            $accountLabel = 'CONTUL MEU';
+        }
+    }
+}
+
+// Preluam produsele favorite ale utilizatorului.
+$headerFavorites = [];
+
+if (isset($_SESSION['user_id'])) {
+    $favoriteService = new FavoriteService($pdo);
+
+    $headerFavorites = $favoriteService->getFavorites(
+        $_SESSION['user_id']
+    );
+}
+
+$favoriteCount = count($headerFavorites);
 
 ?>
 
@@ -255,7 +292,7 @@ $headerCart = $headerCartService->getCart();
         <div class="flex shrink-0 items-center gap-5 text-gray-700">
 
             <!-- Cont utilizator -->
-            <a href="/pages/login.php"
+            <a href="<?= $accountLink ?>"
                 aria-label="Contul meu"
                 class="text-lg transition-colors hover:text-orange-500 focus-visible:text-orange-500">
 
@@ -278,7 +315,7 @@ $headerCart = $headerCartService->getCart();
             </a>
 
             <!-- Favorite -->
-            <a href="#"
+            <a href="/pages/favorites.php"
                 aria-label="Favorite"
                 class="relative text-lg transition-colors hover:text-orange-500 focus-visible:text-orange-500">
 
@@ -286,7 +323,7 @@ $headerCart = $headerCartService->getCart();
 
                 <span id="favorites-count"
                     class="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#80b82a] px-1 text-[10px] font-bold text-white">
-                    0
+                    <?= $favoriteCount ?>
                 </span>
 
             </a>
@@ -563,12 +600,13 @@ $headerCart = $headerCartService->getCart();
                 </a>
 
                 <!-- Autentificare / Inregistrare -->
-                <a href="/pages/login.php"
+                <!-- Cont utilizator -->
+                <a href="<?= $accountLink ?>"
                     class="flex min-h-12 items-center gap-2 border-b border-gray-200 px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500">
 
                     <i class="fa-regular fa-user"></i>
 
-                    AUTENTIFICARE / ÎNREGISTRARE
+                    <?= $accountLabel ?>
 
                 </a>
 

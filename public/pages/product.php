@@ -102,11 +102,27 @@ while ($parentId !== null) {
 
     <script src="/js/header.js" defer></script>
     <script src="/js/product-card.js" defer></script>
+    <script src="/js/favorites.js" defer></script>
 </head>
 
 <body class="bg-white font-sans text-gray-800">
 
     <?php require __DIR__ . '/../components/header.php'; ?>
+
+    <?php
+
+    // Verificam daca produsul este deja in favorite.
+    $isFavorite = false;
+
+    foreach ($headerFavorites as $favorite) {
+
+        if ($favorite['id'] == $product['id']) {
+            $isFavorite = true;
+            break;
+        }
+    }
+
+    ?>
 
     <main class="mx-auto max-w-275 px-4 py-8 lg:py-10">
 
@@ -284,12 +300,19 @@ while ($parentId !== null) {
                 <!-- Adaugare la favorite -->
                 <button type="button"
                     data-add-to-favorites
-                    data-product-id="<?= (int) $product['id'] ?>"
-                    class="mb-5 flex cursor-pointer items-center gap-2 text-sm hover:text-orange-500">
+                    data-product-id="<?= $product['id'] ?>"
+                    data-favorite="<?= $isFavorite ? '1' : '0' ?>"
+                    class="my-5 flex items-center gap-2 text-sm text-gray-600 hover:text-orange-500">
 
-                    <i class="fa-regular fa-heart"></i>
+                    <i class="<?= $isFavorite ? 'fa-solid text-red-600' : 'fa-regular' ?> fa-heart text-xl"></i>
 
-                    Adaugă la lista de dorințe
+                    <span>
+
+                        <?= $isFavorite
+                            ? 'Elimină din lista de dorințe'
+                            : 'Adaugă la lista de dorințe' ?>
+
+                    </span>
 
                 </button>
 

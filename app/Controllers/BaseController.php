@@ -3,9 +3,8 @@
 // Clasa parinte pentru controllere.
 class BaseController
 {
-
-    // Verifica daca utilizatorul este administrator.
-    protected static function requireAdmin(PDO $pdo): void
+    // Verifica daca utilizatorul este autentificat.
+    protected static function requireAuth(): int
     {
         $userId = $_SESSION['user_id'] ?? null;
 
@@ -15,6 +14,14 @@ class BaseController
                 'message' => 'Authentication required.'
             ], 401);
         }
+
+        return (int) $userId;
+    }
+
+    // Verifica daca utilizatorul este administrator.
+    protected static function requireAdmin(PDO $pdo): void
+    {
+        $userId = self::requireAuth();
 
         $stmt = $pdo->prepare(
             "SELECT user_type FROM users WHERE id = ? LIMIT 1"

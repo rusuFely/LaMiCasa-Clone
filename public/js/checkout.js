@@ -50,6 +50,7 @@ checkoutForm.addEventListener("submit", async (e) => {
         document.querySelector("#cart-count").textContent = "0";
         document.querySelector("#mobile-cart-count").textContent = "0";
         document.querySelector("#cart-total").textContent = "0.00 MDL";
+        document.querySelector("#bottom-cart-count").textContent = "0";
 
     } catch (error) {
 

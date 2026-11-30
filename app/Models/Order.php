@@ -116,4 +116,43 @@ class Order
 
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+
+    // Preluam comanda dupa ID si blocam randul
+    // pana la finalizarea tranzactiei.
+    public function findById(int $id): ?array
+    {
+        $stmt = $this->pdo->prepare("
+        SELECT * FROM orders
+        WHERE id = ?
+        FOR UPDATE
+    ");
+
+        $stmt->execute([$id]);
+
+        return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
+
+    // Modificam statutul comenzii.
+    public function updateStatus(int $id, string $status): void
+    {
+        $stmt = $this->pdo->prepare("
+        UPDATE orders
+        SET status = ?
+        WHERE id = ?
+    ");
+
+        $stmt->execute([$status, $id]);
+    }
+
+    // Restabilim stocul produsului.
+    public function restoreStock(int $productId, int $quantity): void
+    {
+        $stmt = $this->pdo->prepare("
+        UPDATE products
+        SET stock = stock + ?
+        WHERE id = ?
+    ");
+
+        $stmt->execute([$quantity, $productId]);
+    }
 }

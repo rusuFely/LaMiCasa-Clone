@@ -67,4 +67,42 @@ class OrderController extends BaseController
             'orders' => $service->getAllOrders()
         ]);
     }
+
+    // Modificarea statutului de catre administrator.
+    public static function update(PDO $pdo, int $id): void
+    {
+        self::requireAdmin($pdo);
+
+        try {
+
+            $data = self::getRequestData();
+            $status = $data['status'] ?? '';
+
+            if (!is_string($status)) {
+                throw new InvalidArgumentException(
+                    'Statut invalid.'
+                );
+            }
+
+            $service = new OrderService($pdo);
+            $service->updateStatus($id, $status);
+
+            self::jsonResponse([
+                'success' => true,
+                'message' => 'Statutul comenzii a fost actualizat.'
+            ]);
+        } catch (InvalidArgumentException $e) {
+
+            self::jsonResponse([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 400);
+        } catch (PDOException $e) {
+
+            self::jsonResponse([
+                'success' => false,
+                'message' => 'Eroare la actualizarea comenzii.'
+            ], 500);
+        }
+    }
 }

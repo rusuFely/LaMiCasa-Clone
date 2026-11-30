@@ -129,4 +129,64 @@ class OrderService
 
         return $orders;
     }
+
+    // Modificam statutul comenzii.
+    public function updateStatus(int $id, string $status): void
+    {
+        $this->pdo->beginTransaction();
+
+        try {
+
+            $order = $this->orderModel->findById($id);
+
+            if (!$order) {
+                throw new InvalidArgumentException(
+                    'Comanda nu exista.'
+                );
+            }
+
+            // Statuturile permise pentru fiecare etapa.
+            $allowedStatuses = [
+                'PENDING' => ['CONFIRMED', 'CANCELLED'],
+                'CONFIRMED' => ['SHIPPED', 'CANCELLED'],
+                'SHIPPED' => ['DELIVERED'],
+                'DELIVERED' => [],
+                'CANCELLED' => []
+            ];
+
+            $currentStatus = $order['status'];
+
+            if (!in_array($status, $allowedStatuses[$currentStatus], true)) {
+                throw new InvalidArgumentException(
+                    'Modificarea statutului nu este permisa.'
+                );
+            }
+
+            // Daca anulam comanda, restabilim stocul.
+            if ($status === 'CANCELLED') {
+
+                $items = $this->orderModel->getItems($id);
+
+                foreach ($items as $item) {
+
+                    if ($item['product_id'] !== null) {
+
+                        $this->orderModel->restoreStock(
+                            $item['product_id'],
+                            $item['quantity']
+                        );
+                    }
+                }
+            }
+
+            $this->orderModel->updateStatus($id, $status);
+
+            $this->pdo->commit();
+        } catch (Exception $e) {
+
+            $this->pdo->rollBack();
+
+            throw $e;
+        }
+    }
 }

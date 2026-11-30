@@ -116,3 +116,18 @@ CREATE TABLE order_items (
         REFERENCES products(id)
         ON DELETE SET NULL
 );
+
+CREATE TABLE favorites (
+    user_id INT NOT NULL,
+    product_id INT NOT NULL,
+
+    PRIMARY KEY (user_id, product_id),
+
+    FOREIGN KEY (user_id)
+        REFERENCES users(id)
+        ON DELETE CASCADE,
+
+    FOREIGN KEY (product_id)
+        REFERENCES products(id)
+        ON DELETE CASCADE
+);

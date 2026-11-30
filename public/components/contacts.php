@@ -59,7 +59,7 @@
                 </li>
 
                 <li>
-                    <a href="#"
+                    <a href="/pages/orders.php"
                         class="hover:text-orange-500">
                         Comenzi
                     </a>

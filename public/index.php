@@ -10,6 +10,7 @@ require_once __DIR__ . '/../app/Controllers/AddressController.php';
 require_once __DIR__ . '/../app/Controllers/BrandController.php';
 require_once __DIR__ . '/../app/Controllers/CartController.php';
 require_once __DIR__ . '/../app/Controllers/OrderController.php';
+require_once __DIR__ . '/../app/Controllers/FavoriteController.php';
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = preg_replace('#^/index\.php#', '', $uri);
@@ -250,6 +251,36 @@ if ($uri === '/orders/me' && $method === 'GET') {
 
 if ($uri === '/orders' && $method === 'GET') {
     OrderController::index($pdo);
+    exit;
+}
+
+if (
+    preg_match('#^/orders/([0-9]+)$#', $uri, $matches)
+    && $method === 'PUT'
+) {
+
+    OrderController::update($pdo, (int) $matches[1]);
+    exit;
+}
+
+// FAVORITES
+
+if ($uri === '/favorites' && $method === 'GET') {
+    FavoriteController::index($pdo);
+    exit;
+}
+
+if ($uri === '/favorites' && $method === 'POST') {
+    FavoriteController::store($pdo);
+    exit;
+}
+
+if (
+    preg_match('#^/favorites/([0-9]+)$#', $uri, $matches)
+    && $method === 'DELETE'
+) {
+
+    FavoriteController::destroy($pdo, (int) $matches[1]);
     exit;
 }
 

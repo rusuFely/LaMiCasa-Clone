@@ -209,18 +209,6 @@ $favoriteCount = count($headerFavorites);
                 <!-- Linkuri suplimentare -->
                 <nav class="border-t border-gray-200">
 
-                    <!-- Top vanzari -->
-                    <a href="#"
-                        class="block border-b border-gray-200 px-4 py-3 transition-colors duration-150 hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500 active:text-orange-600">
-
-                        Top vânzări
-
-                        <span class="rounded-full bg-cyan-500 px-2 py-0.5 text-[9px] font-bold text-white">
-                            PRODUSE POPULARE
-                        </span>
-
-                    </a>
-
                     <!-- Reduceri -->
                     <a href="/pages/catalog.php?type=sale"
                         class="block border-b border-gray-200 px-4 py-3 transition-colors duration-150 hover:bg-gray-100 hover:text-orange-500 focus-visible:bg-gray-100 focus-visible:text-orange-500 active:text-orange-600">
@@ -269,6 +257,8 @@ $favoriteCount = count($headerFavorites);
         <!-- ===================================== -->
 
         <form role="search"
+            action="/pages/catalog.php"
+            method="GET"
             class="flex min-w-0 flex-1 items-center rounded-xl border border-orange-400 focus-within:border-orange-600"
             style="height:42px; border-width:1px; border-radius:12px">
 
@@ -300,20 +290,6 @@ $favoriteCount = count($headerFavorites);
 
             </a>
 
-            <!-- Compara -->
-            <a href="#"
-                aria-label="Compară"
-                class="relative text-lg transition-colors hover:text-orange-500 focus-visible:text-orange-500">
-
-                <i class="fa-solid fa-shuffle"></i>
-
-                <span id="compare-count"
-                    class="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#80b82a] px-1 text-[10px] font-bold text-white">
-                    0
-                </span>
-
-            </a>
-
             <!-- Favorite -->
             <a href="/pages/favorites.php"
                 aria-label="Favorite"
@@ -327,8 +303,6 @@ $favoriteCount = count($headerFavorites);
                 </span>
 
             </a>
-
-            <!-- Cos -->
             <!-- Cos -->
             <a href="/pages/cart.php"
                 aria-label="Coșul meu"
@@ -374,32 +348,40 @@ $favoriteCount = count($headerFavorites);
                 <!-- Retele sociale -->
                 <div class="flex items-center gap-3 text-[15px] text-[#666]">
 
-                    <a href="#" aria-label="Facebook"
+                    <a href="https://www.facebook.com/people/La-Mi-Casa/61557933604452/" aria-label="Facebook" target="_blank"
                         class="transition-colors hover:text-orange-500">
                         <i class="fa-brands fa-facebook-f"></i>
                     </a>
 
-                    <a href="#" aria-label="Instagram"
+                    <a href="https://www.instagram.com/lami_casa" aria-label="Instagram" target="_blank"
                         class="transition-colors hover:text-orange-500">
                         <i class="fa-brands fa-instagram"></i>
                     </a>
 
-                    <a href="#" aria-label="WhatsApp"
+                    <a href="https://wa.me/37369770600"
+                        target="_blank"
+                        aria-label="WhatsApp"
                         class="transition-colors hover:text-orange-500">
                         <i class="fa-brands fa-whatsapp"></i>
                     </a>
 
-                    <a href="#" aria-label="TikTok"
+                    <a href="https://www.tiktok.com/@la.mi.casa"
+                        target="_blank"
+                        aria-label="TikTok"
                         class="transition-colors hover:text-orange-500">
                         <i class="fa-brands fa-tiktok"></i>
                     </a>
 
-                    <a href="#" aria-label="Telegram"
+                    <a href="https://t.me/+37369770600"
+                        target="_blank"
+                        aria-label="Telegram"
                         class="transition-colors hover:text-orange-500">
                         <i class="fa-brands fa-telegram"></i>
                     </a>
 
-                    <a href="#" aria-label="Viber"
+                    <a href="viber://chat?number=%2B37369770600"
+                        target="_blank"
+                        aria-label="Viber"
                         class="transition-colors hover:text-orange-500">
                         <i class="fa-brands fa-viber"></i>
                     </a>
@@ -493,6 +475,8 @@ $favoriteCount = count($headerFavorites);
 
         <!-- Cautare -->
         <form role="search"
+            action="/pages/catalog.php"
+            method="GET"
             class="flex items-center border-b border-gray-200 px-5 py-5">
 
             <input type="search"
@@ -543,18 +527,6 @@ $favoriteCount = count($headerFavorites);
             <!-- Linkuri suplimentare -->
             <nav id="mobile-extra-links">
 
-                <!-- Top vanzari -->
-                <a href="#"
-                    class="flex min-h-12 items-center gap-2 border-b border-gray-200 px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500">
-
-                    TOP VÂNZĂRI
-
-                    <span class="rounded-full bg-cyan-500 px-2 py-0.5 text-[9px] font-bold text-white">
-                        PRODUSE POPULARE
-                    </span>
-
-                </a>
-
                 <!-- Reduceri -->
                 <a href="/pages/catalog.php?type=sale"
                     class="flex min-h-12 items-center gap-2 border-b border-gray-200 px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500">
@@ -586,16 +558,6 @@ $favoriteCount = count($headerFavorites);
                     <i class="fa-regular fa-heart"></i>
 
                     LISTA DE DORINȚE
-
-                </a>
-
-                <!-- Compara -->
-                <a href="/pages/compare.php"
-                    class="flex min-h-12 items-center gap-2 border-b border-gray-200 px-5 py-3 font-semibold transition-colors hover:bg-gray-100 hover:text-orange-500">
-
-                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
-
-                    COMPARĂ
 
                 </a>
 

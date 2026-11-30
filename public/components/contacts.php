@@ -16,23 +16,6 @@
                 Fiți primii la curent cu noile promoții și reduceri
             </p>
 
-            <form class="mt-5 flex max-w-85 gap-3">
-
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="E-mail.."
-                    required
-                    class="min-w-0 flex-1 rounded border-2 border-gray-300 px-3 py-2.5 outline-none focus:border-[#84b735]">
-
-                <button
-                    type="submit"
-                    class="cursor-pointer rounded bg-[#84b735] px-5 py-2.5 text-xs font-bold text-white hover:bg-lime-700">
-                    ABONARE
-                </button>
-
-            </form>
-
         </div>
 
         <!-- Contul meu -->

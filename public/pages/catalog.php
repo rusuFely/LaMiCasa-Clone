@@ -16,6 +16,15 @@ $products = $productService->getAllProducts();
 $categories = $categoryService->getAllCategories();
 $brands = $brandService->getAllBrands();
 
+// Preluam textul cautat.
+$search = $_GET['q'] ?? '';
+
+if (!is_string($search)) {
+    $search = '';
+}
+
+$search = trim($search);
+
 // Preluam filtrele din URL.
 $categorySlug = $_GET['category'] ?? '';
 $selectedCategories = $_GET['categories'] ?? [];
@@ -154,6 +163,20 @@ if ($type === 'sale') {
 
         return $product['sale_price'] !== null
             && $product['sale_price'] < $product['price'];
+    });
+}
+
+// ==========================
+// CAUTAREA PRODUSELOR
+// ==========================
+
+if ($search !== '') {
+
+    $pageTitle = 'Rezultate pentru: ' . $search;
+
+    $products = array_filter($products, function ($product) use ($search) {
+
+        return mb_stripos($product['name'], $search) !== false; // aceasta caută un text în interiorul altui text, fără să facă diferență între majuscule și minuscule.
     });
 }
 
@@ -305,6 +328,15 @@ if ($type !== '') {
                     <h2 class="mb-5 font-condensed text-xl font-bold">
                         FILTRE
                     </h2>
+
+                    <!-- Pastram textul cautat. -->
+                    <?php if ($search !== ''): ?>
+
+                        <input type="hidden"
+                            name="q"
+                            value="<?= htmlspecialchars($search) ?>">
+
+                    <?php endif; ?>
 
                     <!-- Pastram tipul produselor -->
                     <?php if ($type !== ''): ?>

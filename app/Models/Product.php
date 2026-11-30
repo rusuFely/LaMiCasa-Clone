@@ -20,11 +20,18 @@ class Product
         return $stmt->fetchAll();
     }
 
-    // Returneaza un produs dupa ID.
+    // Returneaza un produs dupa ID, impreuna cu brandul.
     public function findById(int $id): ?array
     {
         $stmt = $this->db->prepare(
-            "SELECT * FROM products WHERE id = ? LIMIT 1"
+            "SELECT products.*,
+                brands.name AS brand_name,
+                brands.slug AS brand_slug
+         FROM products
+         LEFT JOIN brands
+            ON products.brand_id = brands.id
+         WHERE products.id = ?
+         LIMIT 1"
         );
 
         $stmt->execute([$id]);
@@ -33,7 +40,6 @@ class Product
 
         return $product ?: null;
     }
-
     // Creeaza un produs nou.
     public function create(array $data): int
     {

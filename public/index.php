@@ -8,6 +8,7 @@ require_once __DIR__ . '/../app/Controllers/ProductController.php';
 require_once __DIR__ . '/../app/Controllers/CategoryController.php';
 require_once __DIR__ . '/../app/Controllers/AddressController.php';
 require_once __DIR__ . '/../app/Controllers/BrandController.php';
+require_once __DIR__ . '/../app/Controllers/CartController.php';
 
 $uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $uri = preg_replace('#^/index\.php#', '', $uri);
@@ -196,6 +197,43 @@ if (preg_match('#^/brands/([0-9]+)$#', $uri, $matches)) {
     }
 }
 
+// ==================== CART ====================
+
+// GET - afisarea cosului
+if ($uri === '/cart' && $method === 'GET') {
+    CartController::index($pdo);
+    exit;
+}
+
+// POST - adaugarea unui produs in cos
+if ($uri === '/cart' && $method === 'POST') {
+    CartController::store($pdo);
+    exit;
+}
+
+// DELETE - golirea cosului
+if ($uri === '/cart' && $method === 'DELETE') {
+    CartController::clear($pdo);
+    exit;
+}
+
+// Rute pentru un produs din cos
+if (preg_match('#^/cart/([0-9]+)$#', $uri, $matches)) {
+
+    $productId = (int) $matches[1];
+
+    // PUT - actualizarea cantitatii
+    if ($method === 'PUT') {
+        CartController::update($pdo, $productId);
+        exit;
+    }
+
+    // DELETE - eliminarea produsului
+    if ($method === 'DELETE') {
+        CartController::destroy($pdo, $productId);
+        exit;
+    }
+}
 
 // ==================== 404 NOT FOUND ====================
 

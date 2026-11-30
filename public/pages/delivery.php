@@ -64,7 +64,7 @@ session_start();
                     </li>
 
                     <li>
-                        Pentru comenzile mai mici de 399 lei –
+                        Pentru comenzile de pana la 399 lei inclusiv –
                         <strong>livrarea contra cost 40 lei.</strong>
                     </li>
 

@@ -279,7 +279,7 @@ $cart = $cartService->getCart();
                     <!-- Livrare gratuita -->
                     <div class="my-5 rounded-lg border border-dashed border-gray-300 bg-white p-3 text-sm">
 
-                        <?php if ($cart['subtotal'] >= 399): ?>
+                        <?php if ($cart['subtotal'] > 399): ?>
 
                             <p class="text-green-700">
 
@@ -296,7 +296,7 @@ $cart = $cartService->getCart();
                                 Mai adaugă produse în valoare de
 
                                 <strong>
-                                    <?= number_format(399 - $cart['subtotal'], 2, '.', '') ?> MDL
+                                    <?= number_format(399.01 - $cart['subtotal'], 2, '.', '') ?> MDL
                                 </strong>
 
                                 pentru livrare gratuită.

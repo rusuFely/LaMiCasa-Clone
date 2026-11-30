@@ -234,17 +234,16 @@ while ($parentId !== null) {
                         <i class="fa-solid fa-check"></i>
                         În stoc
                     </p>
-
                     <!-- Informatii despre livrarea gratuita -->
                     <div class="mb-5 rounded-xl border border-dashed border-gray-300 p-4 text-sm">
 
-                        Adăugați produse în valoare de
+                        Pentru comenzile mai mari de
 
                         <span class="font-medium text-orange-500">
-                            399.00 MDL
+                            399 MDL
                         </span>
 
-                        și veți beneficia de livrare gratuită.
+                        beneficiați de livrare gratuită.
 
                     </div>
 

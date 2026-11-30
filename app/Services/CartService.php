@@ -64,7 +64,7 @@ class CartService
         // Calculam costul livrarii.
         $delivery = 0;
 
-        if ($subtotal > 0 && $subtotal < 399) {
+        if ($subtotal > 0 && $subtotal <= 399) {
             $delivery = 40;
         }
 
